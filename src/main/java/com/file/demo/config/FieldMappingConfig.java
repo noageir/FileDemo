@@ -1,10 +1,9 @@
 package com.file.demo.config;
 
 import com.file.demo.service.ValueValidator;
-import lombok.Data;
-
 import java.util.Arrays;
 import java.util.List;
+import lombok.Data;
 
 @Data
 public class FieldMappingConfig {
@@ -64,12 +63,12 @@ public class FieldMappingConfig {
         return this;
     }
 
-    public FieldMappingConfig priority(int number){
+    public FieldMappingConfig priority(int number) {
         this.priorityNumber = number;
         return this;
     }
 
-    public FieldMappingConfig titleName(String titleName){
+    public FieldMappingConfig titleName(String titleName) {
         this.titleName = titleName;
         return this;
     }

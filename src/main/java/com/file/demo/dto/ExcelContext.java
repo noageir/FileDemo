@@ -1,10 +1,9 @@
 package com.file.demo.dto;
 
 import com.file.demo.config.FieldMappingConfig;
-import lombok.Data;
-
 import java.util.List;
 import java.util.Map;
+import lombok.Data;
 
 @Data
 public class ExcelContext {

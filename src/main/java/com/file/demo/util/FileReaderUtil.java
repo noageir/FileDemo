@@ -17,15 +17,14 @@ import com.file.demo.dto.ExcelContext;
 import com.file.demo.dto.FileInfo;
 import com.file.demo.dto.ParamInfo;
 import com.file.demo.dto.ValidationResult;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.io.FilenameUtils;
-
 import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FilenameUtils;
 
 @Slf4j
 public class FileReaderUtil {
@@ -71,7 +70,7 @@ public class FileReaderUtil {
 
         for (File file : files) {
             try {
-                String fileUrl= file.getAbsolutePath();
+                String fileUrl = file.getAbsolutePath();
                 allResults.addAll(read(fileUrl, titleIndex));
             } catch (Exception e) {
                 log.error("读取文件:[{}] 失败, 失败原因：{}", file.getAbsolutePath(), e.getMessage(), e);

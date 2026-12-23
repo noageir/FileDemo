@@ -4,7 +4,6 @@ import cn.hutool.json.JSONUtil;
 import com.file.demo.config.FieldMappingConfig;
 import com.file.demo.dto.FileInfo;
 import com.file.demo.dto.ParamInfo;
-
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -102,6 +101,7 @@ public class FileAnalysisUtil {
             Collector<? super T, A, D> downstream) {
         return groupBy(collection, classifier, TreeMap::new, downstream);
     }
+
     /**
      * 获取所有动态参数的Key
      */
