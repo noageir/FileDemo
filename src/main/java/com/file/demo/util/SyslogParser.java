@@ -109,10 +109,15 @@ public class SyslogParser {
      */
     public static final class LogEntry {
         private final String time;
+
         private final String host;
+
         private final String operationItem;
+
         private final String processInfo;
+
         private final String operation;
+        
         private final String createTime;
 
         private LogEntry(String time, String host, String operationItem,

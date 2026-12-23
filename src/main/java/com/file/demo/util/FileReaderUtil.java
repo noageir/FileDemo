@@ -342,7 +342,7 @@ public class FileReaderUtil {
 
         for (FieldMappingConfig config : fieldConfigs) {
             Integer columnIndex = fieldIndexMap.get(config.getTargetField());
-            String value = "";
+            String value;
 
             if (columnIndex != null && columnIndex < rowList.size()) {
                 // 从Excel读取值

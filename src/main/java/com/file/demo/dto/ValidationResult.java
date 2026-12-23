@@ -5,7 +5,9 @@ import lombok.Data;
 @Data
 public class ValidationResult {
     private boolean valid;
+
     private String message;
+
     private String correctedValue;
 
     public ValidationResult(boolean valid, String message, String correctedValue) {

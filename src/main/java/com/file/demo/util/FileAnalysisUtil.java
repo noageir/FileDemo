@@ -18,7 +18,7 @@ public class FileAnalysisUtil {
         Map<String, FileInfo> map = new LinkedHashMap<>();
 
         for (FileInfo info : fileInfos) {
-            String key = "";
+            String key;
             switch (keyField.toLowerCase()) {
                 case "ip":
                     key = info.getIp();
