@@ -28,18 +28,6 @@ public class ValidationResult {
         return new ValidationResult(valid, message, correctedValue);
     }
 
-    public boolean isValid() {
-        return valid;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public String getCorrectedValue() {
-        return correctedValue;
-    }
-
     public boolean hasCorrectedValue() {
         return correctedValue != null && !correctedValue.isEmpty();
     }

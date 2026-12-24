@@ -8,27 +8,27 @@ public class FileInfo {
     /**
      * 数据中心
      */
-    public String instZone;
+    private String instZone;
 
     /**
      * IP地址
      */
-    public String ip;
+    private String ip;
 
     /**
      * 主机名
      */
-    public String hostName;
+    private String hostName;
 
     /**
      * 类型
      */
-    public String type;
+    private String type;
 
     /**
      * 参数集
      */
-    public List<ParamInfo> paramInfo;
+    private List<ParamInfo> paramInfo;
 
     /**
      * 文件名

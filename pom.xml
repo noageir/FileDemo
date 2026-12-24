@@ -18,7 +18,15 @@
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
-      <version>1.18.42</version>
+      <version>1.18.48</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Hutool YamlUtil 解析 config.yml 所需 -->
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+      <version>2.2</version>
     </dependency>
 
     <dependency>

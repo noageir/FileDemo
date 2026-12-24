@@ -5,6 +5,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Year;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -41,15 +42,25 @@ public class SyslogParser {
     }
 
     /**
-     * 把 "Nov 19 13:51:51" 格式化为 "yyyy-MM-dd HH:mm:ss"，年份取当前年。
+     * 把 "Nov 19 13:51:51" 格式化为 "yyyy-MM-dd HH:mm:ss"。
+     * syslog 不含年份：先按当前年解析，若月份明显晚于当前月（相差超过 6 个月）则按上一年处理。
      */
     private static String formatTime(String raw) {
         try {
-            // syslog 不含年份：拼接当前年后解析成 Date，再按目标格式输出
-            SimpleDateFormat inputFormat =
-                new SimpleDateFormat("yyyy MMM dd HH:mm:ss", Locale.ENGLISH);
-            Date date = inputFormat.parse(Year.now().getValue() + " " + raw.trim());
-            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(date);
+            int year = Year.now().getValue();
+            SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy MMM dd HH:mm:ss", Locale.ENGLISH);
+            inputFormat.setLenient(false);
+            Date date = inputFormat.parse(year + " " + raw.trim());
+
+            Calendar parsed = Calendar.getInstance();
+            parsed.setTime(date);
+            Calendar now = Calendar.getInstance();
+            if (parsed.get(Calendar.MONTH) - now.get(Calendar.MONTH) > 6) {
+                inputFormat = new SimpleDateFormat("yyyy MMM dd HH:mm:ss", Locale.ENGLISH);
+                inputFormat.setLenient(false);
+                date = inputFormat.parse((year - 1) + " " + raw.trim());
+            }
+            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH).format(date);
         } catch (ParseException e) {
             return raw;
         }
@@ -105,7 +116,7 @@ public class SyslogParser {
     }
 
     /**
-     * 5 个字段的解析结果。
+     * 6 个字段的解析结果。
      */
     public static final class LogEntry {
         private final String time;
@@ -148,6 +159,10 @@ public class SyslogParser {
 
         public String getOperation() {
             return operation;
+        }
+
+        public String getCreateTime() {
+            return createTime;
         }
 
         @Override

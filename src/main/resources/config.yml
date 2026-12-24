@@ -1,33 +1,62 @@
 fieldMappings:
     - targetField: instZone
       headerKeys:
+          - "instZone"
           - "数据中心"
           - "zone"
+          - "区域"
+          - "INSTZONE"
           - "inst_zone"
           - "INST_ZONE"
+          - "Zone"
+          - "数据中心名称"
+      titleName: "数据中心"
+      priorityNumber: 0
       required: true
       description: "数据中心"
+      validator: "NOT_EMPTY"
 
     - targetField: ip
       headerKeys:
+          - "ip"
           - "IP"
           - "IP地址"
           - "主机IP"
+          - "服务器IP"
+          - "IP_ADDRESS"
+          - "address"
           - "server_ip"
+      titleName: "IP地址"
+      priorityNumber: 1
       required: true
       description: "IP地址"
+      validator: "IP_VALIDATOR"
 
     - targetField: hostName
       headerKeys:
+          - "hostName"
           - "主机名"
           - "host"
           - "HOSTNAME"
+          - "服务器名称"
+          - "host_name"
+          - "服务器名"
+          - "设备名称"
+      titleName: "主机名"
+      priorityNumber: 2
       description: "主机名"
+      validator: "HOSTNAME_VALIDATOR"
 
     - targetField: type
       headerKeys:
+          - "type"
           - "类型"
           - "TYPE"
           - "设备类型"
+          - "server_type"
+          - "machine_type"
+          - "设备种类"
+      titleName: "类型"
+      priorityNumber: 3
       defaultValue: "unknown"
       description: "设备类型"

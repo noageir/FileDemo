@@ -36,7 +36,7 @@ public class FileAnalysisUtil {
                     key = info.getIp() + "_" + info.getHostName();
             }
 
-            if (!key.isEmpty()) {
+            if (key != null && !key.isEmpty()) {
                 map.put(key, info);
             }
         }
@@ -103,35 +103,35 @@ public class FileAnalysisUtil {
     }
 
     /**
-     * 获取所有动态参数的Key
+     * 获取所有固定字段标题与动态参数的Key
      */
     public static Set<String> getAllTitle(List<FileInfo> fileInfos) {
-        return fileInfos.stream()
-                .flatMap(info -> info.getParamInfo().stream())
-                .map(ParamInfo::getKey)
-                .collect(Collectors.toSet());
+        return getAllTitle(fileInfos, Collections.emptyList());
     }
 
-
     /**
-     * 获取所有动态参数的Key
+     * 获取所有固定字段标题与动态参数的Key
      */
     public static Set<String> getAllTitle(List<FileInfo> fileInfos, List<FieldMappingConfig> fieldMappingConfigs) {
         Set<String> titleInfo = new LinkedHashSet<>();
 
-        //处理固定的Title
-        fieldMappingConfigs.stream()
-                .filter(config -> config != null && config.getTargetField() != null)
-                .map(FieldMappingConfig::getTitleName)
-                .forEach(titleInfo::add);
+        // 处理固定的Title
+        if (fieldMappingConfigs != null) {
+            fieldMappingConfigs.stream()
+                    .filter(config -> config != null && config.getTitleName() != null)
+                    .map(FieldMappingConfig::getTitleName)
+                    .forEach(titleInfo::add);
+        }
 
-        //处理动态Title
-        fileInfos.stream()
-                .filter(info -> info != null && info.getParamInfo() != null)
-                .flatMap(info -> info.getParamInfo().stream())
-                .filter(param -> param != null && param.getKey() != null)
-                .map(ParamInfo::getKey)
-                .forEach(titleInfo::add);
+        // 处理动态Title
+        if (fileInfos != null) {
+            fileInfos.stream()
+                    .filter(info -> info != null && info.getParamInfo() != null)
+                    .flatMap(info -> info.getParamInfo().stream())
+                    .filter(param -> param != null && param.getKey() != null)
+                    .map(ParamInfo::getKey)
+                    .forEach(titleInfo::add);
+        }
 
         return titleInfo;
     }
@@ -145,7 +145,7 @@ public class FileAnalysisUtil {
 
 
     /**
-     * 统计参数值长度
+     * 统计单个文件记录中动态参数的最大个数
      */
     public static int getMaxParamInfoSize(List<FileInfo> fileInfoList) {
         if (fileInfoList == null || fileInfoList.isEmpty()) {
@@ -154,8 +154,8 @@ public class FileAnalysisUtil {
 
         int maxSize = 0;
         for (FileInfo fileInfo : fileInfoList) {
-            if (fileInfo != null && fileInfo.paramInfo != null) {
-                int size = fileInfo.paramInfo.size();
+            if (fileInfo != null && fileInfo.getParamInfo() != null) {
+                int size = fileInfo.getParamInfo().size();
                 if (size > maxSize) {
                     maxSize = size;
                 }
@@ -169,6 +169,9 @@ public class FileAnalysisUtil {
      */
     public static Map<String, Object> getStatistics(List<FileInfo> fileInfos) {
         Map<String, Object> stats = new LinkedHashMap<>();
+        if (fileInfos == null) {
+            return stats;
+        }
 
         stats.put("总记录数", fileInfos.size());
         stats.put("IP数量", fileInfos.stream().map(FileInfo::getIp).distinct().count());
@@ -176,7 +179,8 @@ public class FileAnalysisUtil {
         stats.put("类型数量", fileInfos.stream().map(FileInfo::getType).distinct().count());
 
         Map<String, Long> typeCount = fileInfos.stream()
-                .collect(Collectors.groupingBy(FileInfo::getType, Collectors.counting()));
+                .collect(Collectors.groupingBy(
+                        info -> info.getType() == null ? "" : info.getType(), Collectors.counting()));
         stats.put("类型分布", typeCount);
 
         Set<String> allParams = getAllTitle(fileInfos);
