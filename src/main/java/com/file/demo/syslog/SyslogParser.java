@@ -1,4 +1,4 @@
-package com.file.demo.util;
+package com.file.demo.syslog;
 
 
 import java.text.ParseException;
@@ -14,10 +14,9 @@ import java.util.regex.Pattern;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- *
- *
  * @author Noageir
  */
+
 @Slf4j
 public class SyslogParser {
 
@@ -68,7 +67,9 @@ public class SyslogParser {
 
 
     /**
-     * 解析单行日志。
+     * 解析单行日志
+     * @param line
+     * @return
      */
     public static LogEntry parseLine(String line) {
         Matcher m = HEADER.matcher(line == null ? "" : line.trim());
@@ -101,7 +102,7 @@ public class SyslogParser {
      * 批量解析，跳过格式不匹配的行。
      */
     public static List<LogEntry> parseLines(List<String> lines) {
-        List<LogEntry> result = new ArrayList<LogEntry>();
+        List<LogEntry> result = new ArrayList<>();
         if (lines == null) {
             return result;
         }
@@ -128,7 +129,7 @@ public class SyslogParser {
         private final String processInfo;
 
         private final String operation;
-        
+
         private final String createTime;
 
         private LogEntry(String time, String host, String operationItem,
